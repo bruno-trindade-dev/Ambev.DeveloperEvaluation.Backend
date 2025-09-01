@@ -30,11 +30,15 @@ public class Program
             builder.Services.AddSwaggerGen();
 
             builder.Services.AddDbContext<DefaultContext>(options =>
+            {
+                var cs = builder.Configuration.GetConnectionString("DefaultConnection")
+                    ?? builder.Configuration["ConnectionStrings:DefaultConnection"];
+
                 options.UseNpgsql(
-                    builder.Configuration.GetConnectionString("DefaultConnection"),
+                    cs,
                     b => b.MigrationsAssembly("Ambev.DeveloperEvaluation.ORM")
-                )
-            );
+                );
+            });
 
             builder.Services.AddJwtAuthentication(builder.Configuration);
 
